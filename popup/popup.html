@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TidyTab</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="popup-container">
+    <!-- 头部 -->
+    <header class="header">
+      <h1 class="logo">TidyTab</h1>
+      <div class="header-actions">
+        <button id="btnSettings" class="btn-icon" title="设置">⚙</button>
+      </div>
+    </header>
+
+    <!-- 搜索栏 -->
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="搜索标签页..." autocomplete="off">
+    </div>
+
+    <!-- 操作栏 -->
+    <div class="action-bar">
+      <button id="btnAIGroup" class="btn-primary">
+        🤖 AI 自动分组
+      </button>
+      <button id="btnDiscard" class="btn-secondary" title="休眠不活跃标签释放内存">
+        💤 休眠
+      </button>
+      <button id="btnSaveSession" class="btn-secondary" title="保存当前会话">
+        💾
+      </button>
+      <button id="btnSessions" class="btn-secondary" title="查看已保存会话">
+        📂
+      </button>
+    </div>
+
+    <!-- 标签统计 -->
+    <div id="tabStats" class="tab-stats hidden"></div>
+
+    <!-- 状态提示 -->
+    <div id="statusBar" class="status-bar hidden"></div>
+
+    <!-- 标签列表 -->
+    <div id="tabList" class="tab-list"></div>
+
+    <!-- 空状态 -->
+    <div id="emptyState" class="empty-state hidden">
+      <div class="empty-icon">📋</div>
+      <p>点击「AI 自动分组」整理标签页</p>
+    </div>
+
+    <!-- 加载状态 -->
+    <div id="loadingState" class="loading-state hidden">
+      <div class="spinner"></div>
+      <p>AI 正在分析标签页...</p>
+    </div>
+
+    <!-- 会话列表 -->
+    <div id="sessionList" class="session-list hidden"></div>
+  </div>
+  <script src="../utils/ai.js"></script>
+  <script src="../utils/storage.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

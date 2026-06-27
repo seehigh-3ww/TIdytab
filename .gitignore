@@ -1,0 +1,4 @@
+*.zip
+store/
+.DS_Store
+Thumbs.db

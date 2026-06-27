@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TidyTab 设置</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>TidyTab 设置</h1>
+    </header>
+
+    <main>
+      <section class="setting-group">
+        <h2>API 配置</h2>
+        <div class="setting-item">
+          <label for="apiKey">DeepSeek API Key</label>
+          <div class="input-row">
+            <input type="password" id="apiKey" placeholder="sk-xxxxxxxxxxxxxxxx" autocomplete="off">
+            <button id="toggleKey" class="btn-icon" title="显示/隐藏">👁</button>
+          </div>
+          <p class="hint">在 <a href="https://platform.deepseek.com/api_keys" target="_blank">DeepSeek 开放平台</a> 获取 API Key</p>
+        </div>
+        <div class="setting-item">
+          <button id="saveKey" class="btn-primary">保存</button>
+          <span id="keyStatus" class="status"></span>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h2>分组设置</h2>
+        <div class="setting-item">
+          <label for="triggerMode">触发方式</label>
+          <select id="triggerMode">
+            <option value="manual">手动触发（点击按钮分组）</option>
+            <option value="auto">自动触发（打开插件即分组）</option>
+          </select>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h2>标签休眠</h2>
+        <p class="hint" style="margin-bottom:12px;">休眠不活跃的标签页可释放内存，唤醒后自动重新加载</p>
+        <div class="setting-item">
+          <label for="sleepEnabled">自动休眠</label>
+          <div class="toggle-row">
+            <label class="toggle">
+              <input type="checkbox" id="sleepEnabled">
+              <span class="toggle-slider"></span>
+            </label>
+            <span id="sleepEnabledLabel">已启用</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <label for="sleepMinutes">不活跃时长阈值（分钟）</label>
+          <input type="range" id="sleepMinutes" min="5" max="120" step="5" value="30">
+          <span id="sleepMinutesValue">30 分钟</span>
+        </div>
+        <div class="setting-item">
+          <p class="hint">快捷键：<kbd>Ctrl+Shift+0</kbd> 手动休眠 | <kbd>Ctrl+Shift+9</kbd> 一键分组</p>
+        </div>
+      </section>
+
+      <section class="setting-group">
+        <h2>关于</h2>
+        <p class="about-text">TidyTab v1.1.0</p>
+        <p class="about-text">用 AI 智能整理你的浏览器标签页 + 智能休眠</p>
+      </section>
+    </main>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
